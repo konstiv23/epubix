@@ -50,4 +50,5 @@ export interface EpubBook {
   resources: Record<string, EpubResource>;
   toc: TocEntry[];
   opfFolder?: string;
+  manifest:Record<string, ManifestItem>;
 }

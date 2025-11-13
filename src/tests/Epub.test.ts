@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import { Epub } from "../epub/Epub";
-import type { EpubBook } from "../epub/types";
+import type { EpubBook, ManifestItem } from "../epub/types";
 import { describe, test, expect } from "vitest";
 
 describe("Epub.resolveHref / getChapterByHref", () => {
@@ -8,6 +8,7 @@ describe("Epub.resolveHref / getChapterByHref", () => {
 
   const book: EpubBook = {
     metadata: { title: "Test Book" },
+    manifest: {} as Record<string, ManifestItem>,
     chapters: [
       {
         id: "ch1",

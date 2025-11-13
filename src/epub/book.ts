@@ -50,6 +50,7 @@ export async function loadEpubBook(file: EpubInputTypes): Promise<Epub> {
     resources,
     toc,
     opfFolder: opfData.opfFolder,
+    manifest,
   };
 
   return new Epub(zip, book);

@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import type { EpubBook, EpubChapter } from "./types";
+import type { EpubBook, EpubChapter, ManifestItem } from "./types";
 import { getCoverImageBase64 } from "./coverImage";
 import { resolveHrefPath } from "./href";
 
@@ -9,6 +9,7 @@ export class Epub implements EpubBook {
   resources: EpubBook["resources"];
   toc: EpubBook["toc"];
   opfFolder?: EpubBook["opfFolder"];
+  manifest: Record<string, ManifestItem>;
 
   private zip!: JSZip;
   private normalizedChapterMap: Map<string, number> = new Map();
@@ -24,6 +25,7 @@ export class Epub implements EpubBook {
     this.resources = book.resources;
     this.toc = book.toc;
     this.opfFolder = book.opfFolder;
+    this.manifest = book.manifest;
 
     // Build normalizedChapterMap for fast lookups (normalize each chapter href the same way)
     const base = this.opfFolder ?? "";
